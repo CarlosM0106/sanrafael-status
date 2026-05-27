@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin – Hospital San Rafael</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f9fafb; color: #1a1a2e; }
+
+        header { background: #fff; border-bottom: 1px solid #e5e7eb; color: #111827; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; }
+        header h1 { font-size: 1.1rem; font-weight: 700; }
+        header div { display: flex; align-items: center; gap: 16px; font-size: 0.85rem; }
+        header a { color: #4f46e5; text-decoration: none; }
+        header a:hover { text-decoration: underline; }
+
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .section-title { font-size: 0.75rem; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px; }
+
+        /* Tabla de productos */
+        .table-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; margin-bottom: 32px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #f3f4f6; font-size: 0.75rem; font-weight: 600; color: #6b7280; text-transform: uppercase; padding: 10px 16px; text-align: left; }
+        td { padding: 12px 16px; border-top: 1px solid #f3f4f6; font-size: 0.875rem; vertical-align: middle; }
+        td.url { color: #6b7280; font-size: 0.78rem; word-break: break-all; }
+
+        /* Botones de acción */
+        .actions { display: flex; gap: 8px; align-items: center; }
+        .btn-delete { background: #fee2e2; color: #991b1b; border: none; border-radius: 5px; padding: 5px 12px; font-size: 0.78rem; font-weight: 500; cursor: pointer; }
+        .btn-delete:hover { background: #fca5a5; }
+
+        /* Formulario inline de edición */
+        details summary { font-size: 0.78rem; color: #6366f1; cursor: pointer; list-style: none; }
+        details summary::-webkit-details-marker { display: none; }
+        details[open] { margin-top: 8px; }
+        .edit-form { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+        .edit-form input { padding: 5px 9px; border: 1px solid #d1d5db; border-radius: 5px; font-size: 0.8rem; flex: 1; min-width: 130px; }
+        .btn-save { background: #4f46e5; color: #fff; border: none; border-radius: 5px; padding: 5px 12px; font-size: 0.78rem; font-weight: 500; cursor: pointer; }
+        .btn-save:hover { background: #4338ca; }
+
+        /* Formulario agregar */
+        .add-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 22px 24px; }
+        .add-card h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 14px; }
+        .form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .form-group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 180px; }
+        .form-group label { font-size: 0.78rem; color: #6b7280; }
+        .form-group input { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.875rem; }
+        .form-group input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 2px #e0e7ff; }
+        .btn-add { padding: 8px 20px; background: #4f46e5; color: #fff; border: none; border-radius: 6px; font-size: 0.875rem; font-weight: 600; cursor: pointer; align-self: flex-end; }
+        .btn-add:hover { background: #4338ca; }
+
+        .empty { text-align: center; padding: 28px; color: #9ca3af; font-size: 0.9rem; }
+
+        .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+        .dot.active  { background: #10b981; }
+        .dot.warning { background: #f59e0b; }
+        .dot.error   { background: #ef4444; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><img src="/logosanrafa.png" alt="Logo" style="height:48px;vertical-align:middle;margin-right:8px;"> Admin – Hospital San Rafael</h1>
+    <div>
+        <a href="/status">Ver portal</a>
+        <a href="/logout">Cerrar sesión</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- Tabla CRUD productos -->
+    <p class="section-title">Productos registrados</p>
+    <div class="table-card">
+        <table th:unless="${#lists.isEmpty(products)}">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>URL de salud</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="product : ${products}">
+                    <td>
+                        <span th:classappend="${product.calculateCurrentCondition().name() == 'CONDITION_ACTIVE'} ? 'active' : (${product.calculateCurrentCondition().name() == 'CONDITION_WARNING'} ? 'warning' : 'error')"
+                              class="dot"></span>
+                        <span th:text="${product.name()}"></span>
+                    </td>
+                    <td class="url" th:text="${product.healthURL()}"></td>
+                    <td th:text="${product.calculateCurrentCondition().name() == 'CONDITION_ACTIVE'} ? 'Operativo'
+                               : (${product.calculateCurrentCondition().name() == 'CONDITION_WARNING'} ? 'Degradado' : 'Error')"></td>
+                    <td>
+                        <div class="actions">
+                            <!-- Editar -->
+                            <details>
+                                <summary>Editar</summary>
+                                <form th:action="@{/admin/products/{name}/edit(name=${product.name()})}" method="post">
+                                    <div class="edit-form">
+                                        <input type="text" name="newName" th:value="${product.name()}" placeholder="Nombre" required />
+                                        <input type="url" name="newHealthUrl" th:value="${product.healthURL()}" placeholder="URL" required />
+                                        <button type="submit" class="btn-save">Guardar</button>
+                                    </div>
+                                </form>
+                            </details>
+                            <!-- Eliminar -->
+                            <form th:action="@{/admin/products/{name}/delete(name=${product.name()})}" method="post"
+                                  onsubmit="return confirm('¿Eliminar ' + this.dataset.name + '?')"
+                                  th:data-name="${product.name()}">
+                                <button type="submit" class="btn-delete">Eliminar</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div th:if="${#lists.isEmpty(products)}" class="empty">
+            No hay productos registrados aún.
+        </div>
+    </div>
+
+    <!-- Formulario agregar producto -->
+    <p class="section-title">Agregar producto</p>
+    <div class="add-card">
+        <h3>Registrar nuevo sistema</h3>
+        <form action="/admin/products" method="post">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" name="name" placeholder="Servidor de Citas" required />
+                </div>
+                <div class="form-group">
+                    <label>URL de salud</label>
+                    <input type="url" name="healthUrl" placeholder="https://sanrafa.com/health" required />
+                </div>
+                <button type="submit" class="btn-add">Agregar</button>
+            </div>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

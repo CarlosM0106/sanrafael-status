@@ -1,0 +1,132 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.springframework.boot",
+    "module": "spring-boot-starter-thymeleaf",
+    "version": "4.0.5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter",
+          "version": {
+            "requires": "4.0.5"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-thymeleaf",
+          "version": {
+            "requires": "4.0.5"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-starter-thymeleaf-4.0.5.jar",
+          "url": "spring-boot-starter-thymeleaf-4.0.5.jar",
+          "size": 4741,
+          "sha512": "5e381bca8246ec2b2f03ebce6aff5a6112c71386b76c677e8a63e08ec9434ac322836fcfd5825e6724a408e5e359a129b6076d9005a3c5b3e0130c6345e631b4",
+          "sha256": "f13390178ae72b9703b64d66f83c27693fd60656f4c4f529c7d70e6f9a35f7cc",
+          "sha1": "5a6e6000adff55d5e9236f40223204b7c8d62c5c",
+          "md5": "7c999687eadefbf66aa42e46fee39d9d"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter",
+          "version": {
+            "requires": "4.0.5"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-thymeleaf",
+          "version": {
+            "requires": "4.0.5"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-boot-starter-thymeleaf-4.0.5.jar",
+          "url": "spring-boot-starter-thymeleaf-4.0.5.jar",
+          "size": 4741,
+          "sha512": "5e381bca8246ec2b2f03ebce6aff5a6112c71386b76c677e8a63e08ec9434ac322836fcfd5825e6724a408e5e359a129b6076d9005a3c5b3e0130c6345e631b4",
+          "sha256": "f13390178ae72b9703b64d66f83c27693fd60656f4c4f529c7d70e6f9a35f7cc",
+          "sha1": "5a6e6000adff55d5e9236f40223204b7c8d62c5c",
+          "md5": "7c999687eadefbf66aa42e46fee39d9d"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-starter-thymeleaf-4.0.5-javadoc.jar",
+          "url": "spring-boot-starter-thymeleaf-4.0.5-javadoc.jar",
+          "size": 4741,
+          "sha512": "5e381bca8246ec2b2f03ebce6aff5a6112c71386b76c677e8a63e08ec9434ac322836fcfd5825e6724a408e5e359a129b6076d9005a3c5b3e0130c6345e631b4",
+          "sha256": "f13390178ae72b9703b64d66f83c27693fd60656f4c4f529c7d70e6f9a35f7cc",
+          "sha1": "5a6e6000adff55d5e9236f40223204b7c8d62c5c",
+          "md5": "7c999687eadefbf66aa42e46fee39d9d"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-boot-starter-thymeleaf-4.0.5-sources.jar",
+          "url": "spring-boot-starter-thymeleaf-4.0.5-sources.jar",
+          "size": 4741,
+          "sha512": "5e381bca8246ec2b2f03ebce6aff5a6112c71386b76c677e8a63e08ec9434ac322836fcfd5825e6724a408e5e359a129b6076d9005a3c5b3e0130c6345e631b4",
+          "sha256": "f13390178ae72b9703b64d66f83c27693fd60656f4c4f529c7d70e6f9a35f7cc",
+          "sha1": "5a6e6000adff55d5e9236f40223204b7c8d62c5c",
+          "md5": "7c999687eadefbf66aa42e46fee39d9d"
+        }
+      ]
+    }
+  ]
+}

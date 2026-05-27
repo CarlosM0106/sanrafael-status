@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital San Rafael – Estado del Sistema</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f9fafb; color: #1a1a2e; }
+
+        header { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; }
+        header h1 { font-size: 1.25rem; font-weight: 700; }
+        header span { font-size: 0.85rem; color: #6b7280; }
+        header a { font-size: 0.82rem; color: #6366f1; text-decoration: none; }
+        header a:hover { text-decoration: underline; }
+
+        .container { max-width: 860px; margin: 40px auto; padding: 0 20px; }
+
+        /* Banner estado global */
+        .global-banner { border-radius: 10px; padding: 18px 24px; margin-bottom: 32px; display: flex; align-items: center; gap: 12px; }
+        .global-banner.active  { background: #d1fae5; border: 1px solid #6ee7b7; }
+        .global-banner.warning { background: #fef3c7; border: 1px solid #fcd34d; }
+        .global-banner.error   { background: #fee2e2; border: 1px solid #fca5a5; }
+        .global-banner .icon { font-size: 1.5rem; }
+        .global-banner .text h2 { font-size: 1rem; font-weight: 600; }
+        .global-banner .text p  { font-size: 0.85rem; color: #4b5563; margin-top: 2px; }
+
+        /* Sección productos */
+        .section-title { font-size: 0.75rem; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px; }
+        .products-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; margin-bottom: 32px; }
+        .product-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid #f3f4f6; text-decoration: none; color: inherit; transition: background .15s; }
+        .product-row:last-child { border-bottom: none; }
+        .product-row:hover { background: #f9fafb; }
+        .product-info { display: flex; align-items: center; gap: 10px; }
+        .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 500; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+        .badge.active  { background: #d1fae5; color: #065f46; }
+        .badge.warning { background: #fef3c7; color: #92400e; }
+        .badge.error   { background: #fee2e2; color: #991b1b; }
+        .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+        .dot.active  { background: #10b981; }
+        .dot.warning { background: #f59e0b; }
+        .dot.error   { background: #ef4444; }
+        .product-name { font-size: 0.95rem; font-weight: 500; }
+        .product-uptime { font-size: 0.8rem; color: #6b7280; }
+        .arrow { color: #9ca3af; font-size: 0.9rem; }
+
+        /* Formulario agregar producto */
+        .add-product-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px 24px; }
+        .add-product-card h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 14px; }
+        .form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .form-row input { flex: 1; min-width: 180px; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.875rem; }
+        .form-row input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 2px #e0e7ff; }
+        .btn { padding: 8px 18px; border: none; border-radius: 6px; font-size: 0.875rem; font-weight: 500; cursor: pointer; background: #4f46e5; color: #fff; }
+        .btn:hover { background: #4338ca; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><img src="/logosanrafa.png" alt="Logo" style="height:48px;vertical-align:middle;margin-right:8px;"> Hospital San Rafael</h1>
+    <div style="display:flex;gap:16px;align-items:center;">
+        <span>Sistema de Monitoreo</span>
+        <a href="/history">Historial</a>
+        <a th:if="${isAdmin}" href="/admin">Admin</a>
+        <a th:if="${isAdmin}" href="/logout">Cerrar sesión</a>
+        <a th:unless="${isAdmin}" href="/login">Iniciar sesión</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- HU-13: Banner de estado global -->
+    <div th:classappend="${globalCondition.name() == 'CONDITION_ACTIVE'} ? 'active' : (${globalCondition.name() == 'CONDITION_WARNING'} ? 'warning' : 'error')"
+         class="global-banner">
+        <span class="icon"
+              th:text="${globalCondition.name() == 'CONDITION_ACTIVE'} ? '✅' : (${globalCondition.name() == 'CONDITION_WARNING'} ? '⚠️' : '🔴')"></span>
+        <div class="text">
+            <h2 th:text="${globalCondition.name() == 'CONDITION_ACTIVE'} ? 'Todos los sistemas operativos'
+                       : (${globalCondition.name() == 'CONDITION_WARNING'} ? 'Algunos sistemas con degradación'
+                       : 'Falla crítica detectada')"></h2>
+            <p th:text="${globalCondition.name() == 'CONDITION_ACTIVE'} ? 'No hay incidencias conocidas que afecten los servicios.'
+                       : (${globalCondition.name() == 'CONDITION_WARNING'} ? 'Uno o más servicios presentan intermitencias.'
+                       : 'Uno o más servicios se encuentran caídos.')"></p>
+        </div>
+    </div>
+
+    <!-- HU-01: Lista de productos -->
+    <p class="section-title">Estado de los sistemas</p>
+    <div class="products-card">
+        <a th:each="product : ${products}"
+           th:href="@{/products/{name}(name=${product.name()})}"
+           class="product-row">
+            <div class="product-info">
+                <span th:classappend="${product.calculateCurrentCondition().name() == 'CONDITION_ACTIVE'} ? 'active' : (${product.calculateCurrentCondition().name() == 'CONDITION_WARNING'} ? 'warning' : 'error')"
+                      class="dot"></span>
+                <span class="product-name" th:text="${product.name()}"></span>
+                <span th:classappend="${product.calculateCurrentCondition().name() == 'CONDITION_ACTIVE'} ? 'active' : (${product.calculateCurrentCondition().name() == 'CONDITION_WARNING'} ? 'warning' : 'error')"
+                      class="badge">
+                    <span class="dot"
+                          th:classappend="${product.calculateCurrentCondition().name() == 'CONDITION_ACTIVE'} ? 'active' : (${product.calculateCurrentCondition().name() == 'CONDITION_WARNING'} ? 'warning' : 'error')"></span>
+                    <span th:text="${product.calculateCurrentCondition().name() == 'CONDITION_ACTIVE'} ? 'Operativo'
+                                : (${product.calculateCurrentCondition().name() == 'CONDITION_WARNING'} ? 'Degradado' : 'Error')"></span>
+                </span>
+            </div>
+            <div style="display:flex; align-items:center; gap:16px;">
+                <span class="product-uptime" th:text="${product.calculateUptimePercentage()} + '% uptime'"></span>
+                <span class="arrow">›</span>
+            </div>
+        </a>
+        <div th:if="${#lists.isEmpty(products)}"
+             style="padding:24px; text-align:center; color:#9ca3af; font-size:0.9rem;">
+            No hay productos registrados aún.
+        </div>
+    </div>
+
+
+</div>
+</body>
+</html>
